@@ -1,0 +1,6 @@
+{
+    "files.associations": {
+        "make_features_streaming.C": "cpp",
+        "make_features_root.C": "cpp"
+    }
+}

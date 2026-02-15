@@ -1,0 +1,92 @@
+# Extended feature set: 50 observables for SM vs DM anomaly/closure analysis.
+# All must be derivable from both NanoAOD (SM) and MiniAOD (DM).
+# Event-level and kinematic only; no generator-level at inference.
+
+# --- Group 1: Event-level & multiplicities (6) ---
+event_level:
+  - nMuon              # Number of muons
+  - nElectron          # Number of electrons
+  - nJet               # Number of jets
+  - MET_pt             # Missing transverse momentum magnitude
+  - MET_phi            # MET azimuth
+  - MET_sumEt          # Scalar sum E_T (MET component)
+
+# --- Group 2: Leading muon (3) ---
+muon_lead:
+  - Muon_pt_0
+  - Muon_eta_0
+  - Muon_phi_0
+
+# --- Group 3: Subleading muon (3) ---
+muon_sublead:
+  - Muon_pt_1
+  - Muon_eta_1
+  - Muon_phi_1
+
+# --- Group 4: Leading electron (3) ---
+electron_lead:
+  - Electron_pt_0
+  - Electron_eta_0
+  - Electron_phi_0
+
+# --- Group 5: Subleading electron (3) ---
+electron_sublead:
+  - Electron_pt_1
+  - Electron_eta_1
+  - Electron_phi_1
+
+# --- Group 6: Jets 1–4 (12) ---
+jets:
+  - Jet_pt_0
+  - Jet_eta_0
+  - Jet_phi_0
+  - Jet_pt_1
+  - Jet_eta_1
+  - Jet_phi_1
+  - Jet_pt_2
+  - Jet_eta_2
+  - Jet_phi_2
+  - Jet_pt_3
+  - Jet_eta_3
+  - Jet_phi_3
+
+# --- Group 7: Scalar sums (2) ---
+scalar_sums:
+  - HT                 # Sum of jet pT (e.g. jets with pT > 30 GeV)
+  - ST                 # HT + MET_pt + sum(leading lepton pT)
+
+# --- Group 8: Invariant masses (3) ---
+masses:
+  - M_ll               # Dilepton mass (two leading leptons)
+  - M_jj_01            # Dijet mass (leading two jets)
+  - M_jj_12            # Dijet mass (2nd and 3rd jets)
+
+# --- Group 9: Angular – MET vs jets (3) ---
+angular_met_jets:
+  - delta_phi_MET_j0
+  - delta_phi_MET_j1
+  - min_delta_phi_MET_jets   # Min Δφ(MET, jets 0–3)
+
+# --- Group 10: Angular – jets & leptons (3) ---
+angular_jets_leptons:
+  - delta_R_j0_j1      # ΔR between leading two jets
+  - delta_phi_ll       # Δφ between two leading leptons
+  - delta_R_ll         # ΔR between two leading leptons
+
+# --- Group 11: B-tag (2) ---
+btag:
+  - Jet_btagDeepB_0
+  - Jet_btagDeepB_1
+
+# --- Group 12: Transverse mass & ratios (3) ---
+transverse:
+  - MT_lep_MET         # Transverse mass: 2*pt_lep*MET_pt*(1 - cos(Δφ))
+  - HT_ratio           # HT / (HT + MET_pt)
+  - MET_pt_HT_ratio    # MET_pt / HT (HT > 0)
+
+# --- Group 13: Extra (4) ---
+extra:
+  - nJet_pt30          # Number of jets with pT > 30 GeV
+  - Jet_mass_0         # Leading jet mass
+  - LeadLepton_pt     # Max(leading muon pT, leading electron pT); 0 if none
+  - sum_pt_leptons    # Sum pT of first two leptons

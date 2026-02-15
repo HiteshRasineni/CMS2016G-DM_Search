@@ -1,0 +1,45 @@
+# Experiment config: SM reference (CMS Open Data) + DM benchmark (Kaggle).
+# No discovery claims; DM used only as anomaly probe / stress-test.
+
+data:
+  # Standard Model: CMS Open Data Run-2016 NanoAOD (SingleMuon / MuonEG).
+  # Mount point when using Docker; adjust to your container path.
+  sm:
+    source: "docker"  # or "local" if files are on host
+    base_path: "/data/cms-opendata-2016"  # inside container or host path
+    datasets:
+      - "SingleMuon"
+      - "MuonEG"
+    year: "2016"
+    nanoaod_extension: ".root"
+
+  # Dark matter MC: anomaly benchmarks only (not truth labels for inference).
+  # Kaggle dataset slugs — fill after uploading.
+  dm:
+    source: "kaggle"
+    # Example: "your-username/cms-dm-benchmark-1", "your-username/cms-dm-benchmark-2"
+    dataset_slugs: []
+    # If you download to disk instead:
+    # source: "local"
+    # base_path: "data/dm_benchmarks"
+
+# Common feature space: 50 observables (extended set).
+# See config/features_50.yaml and docs/features_50_list.md.
+# Event-level and kinematic only; no generator-level or truth in inference.
+features:
+  set: "extended_50"
+  count: 50
+  # Full list in config/features_50.yaml; flat list in src.features.EXTENDED_FEATURES_50
+
+# Model: density / anomaly-sensitive (e.g. Neural Spline Flow).
+# Trained on SM data only.
+model:
+  type: "nsf"  # or "maf", "simple_flow"
+  train_fraction_sm: 0.8
+  seed: 42
+
+# Outputs for closure tests and figures.
+output:
+  dir: "outputs"
+  figures: "outputs/figures"
+  checkpoints: "outputs/checkpoints"
